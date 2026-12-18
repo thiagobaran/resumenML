@@ -1,0 +1,95 @@
+// Productos inventados por rubro: [nombre, precio, vendidas en el mes, costo de mercadería, premium con cuotas, publicidad por venta, envío que paga el vendedor, devoluciones (proporción)]
+const RUBROS = {
+  herramientas: [
+    ['Taladro percutor 650 W', 58900, 42, 29100, true, 1260, 8400, 0.03],
+    ['Juego de mechas x 15', 9900, 310, 3700, true, 230, 0, 0.02],
+    ['Amoladora angular 115 mm', 64500, 37, 33200, true, 1560, 8900, 0.04],
+    ['Cinta métrica 5 m', 6400, 520, 2000, false, 0, 0, 0.01],
+    ['Atornillador inalámbrico 12 V', 47900, 66, 28100, true, 1140, 7600, 0.05],
+    ['Caja de herramientas 19"', 18900, 140, 9000, false, 360, 0, 0.02],
+    ['Nivel de burbuja 60 cm', 11200, 95, 4800, true, 270, 0, 0.02],
+  ],
+  tecno: [
+    ['Auriculares inalámbricos', 32900, 180, 13900, true, 900, 0, 0.06],
+    ['Cargador rápido 20 W', 8900, 640, 3200, true, 250, 0, 0.03],
+    ['Funda antigolpe', 5900, 910, 1300, true, 180, 0, 0.04],
+    ['Parlante portátil', 69900, 58, 42300, true, 1680, 8600, 0.05],
+    ['Mouse inalámbrico', 12400, 230, 5400, false, 300, 0, 0.03],
+    ['Teclado mecánico', 54900, 47, 27600, true, 1440, 7900, 0.04],
+    ['Cable USB-C 2 m', 4900, 780, 1200, true, 160, 0, 0.02],
+  ],
+  hogar: [
+    ['Juego de sábanas 2 plazas', 32500, 150, 14600, true, 840, 0, 0.04],
+    ['Set de ollas x 5', 74900, 41, 38200, true, 1800, 9800, 0.05],
+    ['Lámpara de mesa', 23900, 88, 10900, false, 540, 0, 0.03],
+    ['Organizador de cajones', 7900, 420, 3000, true, 210, 0, 0.02],
+    ['Almohada viscoelástica', 28900, 120, 13100, true, 780, 0, 0.05],
+    ['Mesa ratona', 89900, 22, 56100, true, 2040, 14500, 0.06],
+    ['Velas aromáticas x 3', 9500, 260, 3600, true, 250, 0, 0.02],
+  ],
+  ropa: [
+    ['Remera algodón', 18900, 420, 7300, true, 480, 0, 0.07],
+    ['Buzo frisa', 39900, 160, 16800, true, 960, 8200, 0.08],
+    ['Zapatillas urbanas', 64900, 95, 36400, true, 1620, 8900, 0.10],
+    ['Medias pack x 6', 9900, 610, 3900, true, 230, 0, 0.03],
+    ['Jean recto', 45900, 120, 20300, true, 1140, 8200, 0.09],
+    ['Gorra', 12900, 210, 4700, false, 300, 0, 0.04],
+    ['Mochila urbana', 34900, 75, 15100, false, 720, 0, 0.04],
+  ],
+  cosmetica: [
+    ['Shampoo 500 ml', 11900, 380, 4400, true, 300, 0, 0.02],
+    ['Sérum facial 30 ml', 24900, 210, 8800, true, 660, 0, 0.03],
+    ['Kit de rutina facial', 52900, 64, 23700, true, 1380, 8300, 0.04],
+    ['Protector solar 50', 16900, 290, 7700, true, 420, 0, 0.02],
+    ['Proteína 1 kg', 38900, 140, 23300, true, 900, 8100, 0.03],
+    ['Crema de manos', 6900, 520, 2300, true, 190, 0, 0.02],
+    ['Secador de pelo', 46900, 48, 24400, true, 1260, 8000, 0.06],
+  ],
+  mascotas: [
+    ['Alimento perro 15 kg', 54900, 120, 37300, true, 1080, 9900, 0.02],
+    ['Cama para perro mediana', 28900, 70, 12400, true, 720, 0, 0.04],
+    ['Rascador para gato', 36900, 44, 17300, true, 900, 8800, 0.05],
+    ['Correa extensible', 12900, 230, 5100, false, 300, 0, 0.03],
+    ['Piedras sanitarias 10 kg', 15900, 310, 8600, true, 360, 0, 0.01],
+    ['Juguete mordillo', 5900, 450, 1700, true, 170, 0, 0.02],
+    ['Comedero doble', 9900, 180, 3700, false, 230, 0, 0.02],
+  ],
+  bebidas: [
+    ['Caja regalo x 6', 42900, 90, 20400, true, 1080, 8400, 0.03],
+    ['Café en grano 1 kg', 28900, 160, 14600, true, 660, 0, 0.01],
+    ['Alfajores x 12', 14900, 340, 6300, true, 360, 0, 0.02],
+    ['Yerba 1 kg', 6900, 620, 3300, true, 180, 0, 0.01],
+    ['Mix de frutos secos 500 g', 11900, 280, 5600, false, 270, 0, 0.01],
+    ['Vino estuche x 2', 36900, 75, 20900, true, 900, 8100, 0.03],
+    ['Té en hebras 200 g', 8900, 210, 3300, true, 230, 0, 0.01],
+  ],
+  deporte: [
+    ['Bicicleta MTB rodado 29', 389000, 18, 228000, true, 6200, 16500, 0.03],
+    ['Multigimnasio', 459000, 9, 318000, true, 7400, 24000, 0.04],
+    ['Mancuernas 2 x 5 kg', 32900, 140, 14900, true, 900, 0, 0.02],
+    ['Banco multiangular', 129000, 26, 81000, true, 3300, 15800, 0.04],
+    ['Colchoneta de yoga', 12900, 310, 4600, true, 380, 0, 0.02],
+    ['Cubierta 29 x 2.10', 38900, 95, 18900, false, 700, 7600, 0.02],
+    ['Casco de ciclismo', 44900, 70, 19900, true, 1100, 7400, 0.03],
+  ],
+  libreria: [
+    ['Resma A4 x 500', 7900, 1200, 4200, true, 150, 0, 0.01],
+    ['Cartucho de tinta', 24900, 260, 14300, true, 600, 0, 0.03],
+    ['Agenda 2027', 18900, 340, 7600, true, 450, 0, 0.02],
+    ['Cuaderno universitario x 3', 11900, 420, 5300, true, 300, 0, 0.01],
+    ['Silla de oficina', 119000, 22, 74000, true, 2900, 14200, 0.05],
+    ['Calendario de escritorio', 6900, 380, 2700, false, 150, 0, 0.01],
+    ['Marcadores x 12', 9900, 280, 4200, true, 250, 0, 0.01],
+  ],
+};
+// Cargos de ejemplo. Los reales salen de cada venta de la cuenta.
+const CARGOS = {
+  comisionClasica: 0.135,
+  comisionPremium: 0.155,
+  cuotas: 0.05,           // costo de ofrecer cuotas sin interés
+  fijoHasta12k: 900 ,     // cargo fijo por unidad en ventas baratas
+  fijoHasta33k: 1800,
+  limiteFijo: 33000,
+  ivaSobreCargos: 0.21,
+  percepciones: 0,        // las retenciones de ingresos brutos son a cuenta: no se cuentan como costo
+};

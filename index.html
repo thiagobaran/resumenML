@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto te queda de verdad en Mercado Libre</title>
+<meta name="description" content="Demo: cuánto ganás de verdad con cada venta de Mercado Libre, después de comisiones, envíos, cuotas e impuestos.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <p class="marca" id="marca">Tu negocio</p>
+      <h1>Cuánto te queda de verdad</h1>
+      <p class="sub">Ventas de Mercado Libre de <span id="mes">noviembre</span>, con todo lo que se descuenta en el camino.</p>
+    </div>
+    <p class="aviso"><span class="punto"></span>Demo con datos inventados</p>
+  </header>
+
+  <section class="tiles" aria-label="Resumen del mes">
+    <div class="tile"><p class="t-et">Vendiste</p><p class="t-num" id="t-ventas">-</p><p class="t-pie" id="t-unid">-</p></div>
+    <div class="tile"><p class="t-et">Se fue en el camino</p><p class="t-num" id="t-costos">-</p><p class="t-pie" id="t-costos-p">-</p></div>
+    <div class="tile tile-fuerte"><p class="t-et">Te quedó</p><p class="t-num" id="t-gana">-</p><p class="t-pie" id="t-gana-p">-</p></div>
+  </section>
+
+  <section class="alertas" aria-label="Lo que encontró el tablero">
+    <h2>Lo que encontró este mes</h2>
+    <ul id="alertas"></ul>
+  </section>
+
+  <div class="grilla">
+    <section class="caja">
+      <h2>A dónde se van cada $100 que vendés</h2>
+      <p class="nota">Promedio del mes. Pasá el mouse por cada barra para ver el monto.</p>
+      <div id="barras" class="barras" role="list"></div>
+    </section>
+
+    <section class="caja" id="detalle" aria-live="polite">
+      <h2 id="d-tit">Una venta de</h2>
+      <p class="nota" id="d-nota">Tocá un producto de la tabla para verlo.</p>
+      <div id="d-filas" class="filas"></div>
+      <div class="sim">
+        <h3>Probá otro precio</h3>
+        <label class="campo">Precio de venta
+          <span class="precio-in"><span>$</span><input id="s-precio" type="number" inputmode="numeric" min="1000" step="500"></span>
+        </label>
+        <input id="s-rango" type="range" min="0" max="100" aria-label="Mover el precio">
+        <label class="chk"><input type="checkbox" id="s-cuotas"> Con cuotas sin interés</label>
+        <label class="chk"><input type="checkbox" id="s-ads"> Con publicidad</label>
+        <p class="sim-res" id="s-res"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="caja">
+    <div class="tabla-cab">
+      <h2>Producto por producto</h2>
+      <label class="orden">Ordenar por
+        <select id="orden">
+          <option value="total">Lo que te dejó en el mes</option>
+          <option value="margen">Margen</option>
+          <option value="vendidas">Unidades vendidas</option>
+        </select>
+      </label>
+    </div>
+    <div class="tabla-wrap">
+      <table>
+        <thead><tr><th>Producto</th><th class="n">Vendidas</th><th class="n">Precio</th><th class="n">Te queda por venta</th><th class="n">Margen</th><th class="n">En el mes</th><th>Estado</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="como">
+    <h2>Cómo funciona con tu cuenta</h2>
+    <ol>
+      <li><b>Lo conectás una vez</b> con un permiso de solo lectura de Mercado Libre. No se toca ninguna publicación ni ningún precio.</li>
+      <li><b>Los números salen de tus ventas reales</b>, con lo que Mercado Libre te cobró en cada una: comisión, cargo fijo, envío, cuotas, publicidad y devoluciones. Vos cargás el costo de cada producto una sola vez.</li>
+      <li><b>Cada lunes te llega un resumen</b> con lo que ganaste, lo que se fue y los productos que te dan pérdida o que conviene ajustar.</li>
+    </ol>
+    <p class="pie">Esta demo usa productos y montos inventados para mostrar cómo se ve. Las comisiones y cargos cambian según la categoría, el tipo de publicación y tu provincia: con tu cuenta se usan los tuyos.</p>
+  </section>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
