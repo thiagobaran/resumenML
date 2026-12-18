@@ -125,3 +125,67 @@ tbody tr.sel { background: var(--barra-suave); }
   .b-fila { grid-template-columns: 118px 1fr 50px; }
   .b-et { font-size: 12.5px; }
 }
+
+/* Pestañas */
+.tabs { display: flex; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--borde); overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 5; background: var(--fondo); }
+.tabs button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--text-secondary); background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 12px 8px; cursor: pointer; white-space: nowrap; }
+.tabs button:hover { color: var(--text-primary); }
+.tabs button[aria-selected=true] { color: var(--text-primary); border-bottom-color: var(--acento); }
+.tabs button:focus-visible { outline: 2px solid var(--barra); outline-offset: -2px; border-radius: 4px; }
+.panel > * + * { margin-top: 16px; }
+.panel .grilla { margin-bottom: 0; }
+.tiles-4 { grid-template-columns: repeat(4, 1fr); }
+.panel .tiles, .panel .alertas { margin-bottom: 0; }
+
+.lista-al { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+.link { font: inherit; font-size: 13.5px; color: var(--barra); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+small { color: var(--text-secondary); }
+.pos { color: var(--good); font-weight: 600; }
+.gris { color: var(--text-secondary); font-size: 13px; white-space: normal; min-width: 200px; }
+
+/* Línea */
+.linea svg { width: 100%; height: auto; display: block; }
+.linea .grid { stroke: var(--borde); stroke-width: 1; }
+.linea .eje { fill: var(--text-secondary); font-size: 12px; }
+.linea .serie { fill: none; stroke: var(--barra); stroke-width: 2; stroke-linejoin: round; }
+.linea .pto { fill: var(--barra); stroke: var(--surface-1); stroke-width: 2; cursor: default; }
+.linea .pto:hover, .linea .pto:focus { r: 6.5; outline: none; }
+.linea .et-fin { fill: var(--text-primary); font-size: 13px; font-weight: 700; }
+
+/* Flex */
+.precio-in.chico input { width: 70px; padding: 3px 2px; }
+.t-flex td { padding: 6px 8px; }
+
+/* Bullets de publicidad */
+.bullets { display: grid; gap: 8px; }
+.bl-fila { display: grid; grid-template-columns: 170px 1fr 52px 118px; align-items: center; gap: 10px; padding: 3px 4px; border-radius: 4px; }
+.bl-fila:hover, .bl-fila:focus { background: var(--fondo); outline: none; }
+.bl-pista { position: relative; height: 14px; background: var(--fondo); border-radius: 0 4px 4px 0; }
+.bl-barra { position: absolute; left: 0; top: 0; bottom: 0; background: var(--barra); border-radius: 0 4px 4px 0; }
+.bl-barra.bl-pierde { background: var(--bad); }
+.bl-meta { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--text-primary); border-radius: 2px; }
+.bl-fila .b-val { text-align: right; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+
+/* Columnas de Mercado Pago */
+.columnas { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; align-items: end; height: 190px; }
+.col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; border-radius: 4px; }
+.col:hover .col-barra, .col:focus .col-barra { background: var(--text-primary); }
+.col:focus { outline: none; }
+.col-barra { width: 100%; max-width: 26px; background: var(--barra); border-radius: 4px 4px 0 0; }
+.col-et { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); height: 42px; }
+
+.reclamos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
+.reclamos li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--borde); font-size: 14px; }
+.reclamos li:last-child { border-bottom: 0; }
+.reclamos small { display: block; }
+.reclamos .n { font-weight: 700; color: var(--bad); white-space: nowrap; }
+.reclamo-total { margin: 12px 0 0; padding: 10px 12px; background: var(--bad-bg); border-radius: 6px; font-size: 15px; }
+.reclamo-total b { color: var(--bad); }
+
+@media (max-width: 820px) {
+  .tiles-4 { grid-template-columns: 1fr 1fr; }
+  .bl-fila { grid-template-columns: 1fr 52px; }
+  .bl-fila .b-et { grid-column: 1 / -1; }
+  .bl-fila .bl-pista { grid-column: 1; }
+  .bl-fila .est { grid-column: 1 / -1; justify-self: start; }
+}

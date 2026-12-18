@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuánto te queda de verdad en Mercado Libre</title>
-<meta name="description" content="Demo: cuánto ganás de verdad con cada venta de Mercado Libre, después de comisiones, envíos, cuotas e impuestos.">
-<link rel="stylesheet" href="estilo.css">
+<meta name="description" content="Demo: cuánto ganás de verdad con cada venta de Mercado Libre, después de comisiones, envíos, Flex, publicidad, cuotas e impuestos, y qué pasa con tu plata en Mercado Pago.">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <div class="viz-root">
@@ -18,72 +18,199 @@
     <p class="aviso"><span class="punto"></span>Demo con datos inventados</p>
   </header>
 
-  <section class="tiles" aria-label="Resumen del mes">
-    <div class="tile"><p class="t-et">Vendiste</p><p class="t-num" id="t-ventas">-</p><p class="t-pie" id="t-unid">-</p></div>
-    <div class="tile"><p class="t-et">Se fue en el camino</p><p class="t-num" id="t-costos">-</p><p class="t-pie" id="t-costos-p">-</p></div>
-    <div class="tile tile-fuerte"><p class="t-et">Te quedó</p><p class="t-num" id="t-gana">-</p><p class="t-pie" id="t-gana-p">-</p></div>
-  </section>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+    <button role="tab" data-tab="comisiones" aria-selected="false">Comisiones</button>
+    <button role="tab" data-tab="envios" aria-selected="false">Envíos y Flex</button>
+    <button role="tab" data-tab="publicidad" aria-selected="false">Publicidad</button>
+    <button role="tab" data-tab="mp" aria-selected="false">Mercado Pago</button>
+  </nav>
 
-  <section class="alertas" aria-label="Lo que encontró el tablero">
-    <h2>Lo que encontró este mes</h2>
-    <ul id="alertas"></ul>
-  </section>
-
-  <div class="grilla">
-    <section class="caja">
-      <h2>A dónde se van cada $100 que vendés</h2>
-      <p class="nota">Promedio del mes. Pasá el mouse por cada barra para ver el monto.</p>
-      <div id="barras" class="barras" role="list"></div>
+  <!-- RESUMEN -->
+  <div class="panel" id="p-resumen" role="tabpanel">
+    <section class="tiles" aria-label="Resumen del mes">
+      <div class="tile"><p class="t-et">Vendiste</p><p class="t-num" id="t-ventas">-</p><p class="t-pie" id="t-unid">-</p></div>
+      <div class="tile"><p class="t-et">Se fue en el camino</p><p class="t-num" id="t-costos">-</p><p class="t-pie" id="t-costos-p">-</p></div>
+      <div class="tile tile-fuerte"><p class="t-et">Te quedó</p><p class="t-num" id="t-gana">-</p><p class="t-pie" id="t-gana-p">-</p></div>
     </section>
 
-    <section class="caja" id="detalle" aria-live="polite">
-      <h2 id="d-tit">Una venta de</h2>
-      <p class="nota" id="d-nota">Tocá un producto de la tabla para verlo.</p>
-      <div id="d-filas" class="filas"></div>
-      <div class="sim">
-        <h3>Probá otro precio</h3>
-        <label class="campo">Precio de venta
-          <span class="precio-in"><span>$</span><input id="s-precio" type="number" inputmode="numeric" min="1000" step="500"></span>
+    <section class="alertas" aria-label="Lo que encontró el tablero">
+      <h2>Lo que encontró este mes</h2>
+      <ul id="alertas"></ul>
+    </section>
+
+    <div class="grilla">
+      <section class="caja">
+        <h2>A dónde se van cada $100 que vendés</h2>
+        <p class="nota">Promedio del mes. Pasá el mouse por cada barra para ver el monto.</p>
+        <div id="barras" class="barras" role="list"></div>
+      </section>
+
+      <section class="caja" id="detalle" aria-live="polite">
+        <h2 id="d-tit">Una venta de</h2>
+        <p class="nota" id="d-nota">Tocá un producto de la tabla para verlo.</p>
+        <div id="d-filas" class="filas"></div>
+        <div class="sim">
+          <h3>Probá otro precio</h3>
+          <label class="campo">Precio de venta
+            <span class="precio-in"><span>$</span><input id="s-precio" type="number" inputmode="numeric" min="1000" step="500"></span>
+          </label>
+          <input id="s-rango" type="range" min="0" max="100" aria-label="Mover el precio">
+          <label class="chk"><input type="checkbox" id="s-cuotas"> Con cuotas sin interés</label>
+          <label class="chk"><input type="checkbox" id="s-ads"> Con publicidad</label>
+          <p class="sim-res" id="s-res"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="caja">
+      <div class="tabla-cab">
+        <h2>Producto por producto</h2>
+        <label class="orden">Ordenar por
+          <select id="orden">
+            <option value="total">Lo que te dejó en el mes</option>
+            <option value="margen">Margen</option>
+            <option value="vendidas">Unidades vendidas</option>
+          </select>
         </label>
-        <input id="s-rango" type="range" min="0" max="100" aria-label="Mover el precio">
-        <label class="chk"><input type="checkbox" id="s-cuotas"> Con cuotas sin interés</label>
-        <label class="chk"><input type="checkbox" id="s-ads"> Con publicidad</label>
-        <p class="sim-res" id="s-res"></p>
+      </div>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th class="n">Vendidas</th><th class="n">Precio</th><th class="n">Te queda por venta</th><th class="n">Margen</th><th class="n">En el mes</th><th>Estado</th></tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
       </div>
     </section>
   </div>
 
-  <section class="caja">
-    <div class="tabla-cab">
-      <h2>Producto por producto</h2>
-      <label class="orden">Ordenar por
-        <select id="orden">
-          <option value="total">Lo que te dejó en el mes</option>
-          <option value="margen">Margen</option>
-          <option value="vendidas">Unidades vendidas</option>
-        </select>
-      </label>
+  <!-- COMISIONES -->
+  <div class="panel" id="p-comisiones" role="tabpanel" hidden>
+    <section class="tiles">
+      <div class="tile"><p class="t-et">Comisiones y cargos del mes</p><p class="t-num" id="c-total">-</p><p class="t-pie" id="c-total-p">-</p></div>
+      <div class="tile"><p class="t-et">Cuotas sin interés</p><p class="t-num" id="c-cuotas">-</p><p class="t-pie" id="c-cuotas-p">-</p></div>
+      <div class="tile"><p class="t-et">IVA sobre esos cargos</p><p class="t-num" id="c-iva">-</p><p class="t-pie">Lo podés computar como crédito fiscal si sos responsable inscripto</p></div>
+    </section>
+    <div class="grilla">
+      <section class="caja">
+        <h2>Cuánto se lleva Mercado Libre de cada $100</h2>
+        <p class="nota">Comisión, cuotas, cargo fijo, envíos, publicidad e IVA, mes por mes.</p>
+        <div id="c-linea" class="linea"></div>
+        <p class="nota" id="c-linea-nota"></p>
+      </section>
+      <section class="caja">
+        <h2>Lo que conviene revisar</h2>
+        <ul id="c-alertas" class="lista-al"></ul>
+      </section>
     </div>
-    <div class="tabla-wrap">
-      <table>
-        <thead><tr><th>Producto</th><th class="n">Vendidas</th><th class="n">Precio</th><th class="n">Te queda por venta</th><th class="n">Margen</th><th class="n">En el mes</th><th>Estado</th></tr></thead>
-        <tbody id="tabla"></tbody>
-      </table>
+    <section class="caja">
+      <h2>Qué te cobra en cada producto</h2>
+      <p class="nota">Por cada venta, según el tipo de publicación.</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th>Publicación</th><th class="n">Comisión</th><th class="n">Cuotas</th><th class="n">Cargo fijo</th><th class="n">IVA</th><th class="n">Total por venta</th><th class="n">Del precio</th></tr></thead>
+          <tbody id="c-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ENVIOS -->
+  <div class="panel" id="p-envios" role="tabpanel" hidden>
+    <section class="tiles">
+      <div class="tile"><p class="t-et">Envíos del mes</p><p class="t-num" id="e-cant">-</p><p class="t-pie" id="e-cant-p">-</p></div>
+      <div class="tile"><p class="t-et">Te costaron</p><p class="t-num" id="e-costo">-</p><p class="t-pie" id="e-costo-p">-</p></div>
+      <div class="tile tile-fuerte"><p class="t-et">Flex te dejó</p><p class="t-num" id="e-flex">-</p><p class="t-pie" id="e-flex-p">-</p></div>
+    </section>
+    <div class="grilla">
+      <section class="caja">
+        <h2>Cuánto te cuesta cada envío, según cómo sale</h2>
+        <p class="nota">Promedio por paquete. Pasá el mouse para ver el detalle.</p>
+        <div id="e-barras" class="barras" role="list"></div>
+        <ul id="e-alertas" class="lista-al"></ul>
+      </section>
+      <section class="caja">
+        <h2>Flex: lo que te paga Mercado Libre contra lo que te cobra tu cadete</h2>
+        <p class="nota">Cambiá lo que te cobra tu cadete por zona y mirá cómo queda.</p>
+        <div class="tabla-wrap">
+          <table class="t-flex">
+            <thead><tr><th>Zona</th><th class="n">Envíos</th><th class="n">Te paga ML</th><th class="n">Tu cadete</th><th class="n">Diferencia</th></tr></thead>
+            <tbody id="e-flex-tabla"></tbody>
+          </table>
+        </div>
+        <p class="sim-res" id="e-flex-res"></p>
+      </section>
     </div>
-  </section>
+  </div>
+
+  <!-- PUBLICIDAD -->
+  <div class="panel" id="p-publicidad" role="tabpanel" hidden>
+    <section class="tiles tiles-4">
+      <div class="tile"><p class="t-et">Invertiste</p><p class="t-num" id="a-inv">-</p><p class="t-pie">en Product Ads este mes</p></div>
+      <div class="tile"><p class="t-et">Vendiste con publicidad</p><p class="t-num" id="a-ven">-</p><p class="t-pie" id="a-ven-p">-</p></div>
+      <div class="tile"><p class="t-et">ACOS</p><p class="t-num" id="a-acos">-</p><p class="t-pie">De cada $100 vendidos con anuncios, lo que fue a publicidad</p></div>
+      <div class="tile tile-fuerte"><p class="t-et">Te dejó la publicidad</p><p class="t-num" id="a-neto">-</p><p class="t-pie">Ganancia de esas ventas, ya pagado el anuncio</p></div>
+    </section>
+    <section class="caja">
+      <h2>Cada campaña contra su punto de equilibrio</h2>
+      <p class="nota">La barra es lo que gastás en publicidad de cada $100 que vende la campaña. La raya es el máximo que podés gastar sin perder plata con ese producto.</p>
+      <div id="a-bullets" class="bullets" role="list"></div>
+    </section>
+    <section class="caja">
+      <h2>Campañas</h2>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Campaña</th><th class="n">Inversión</th><th class="n">Ventas por anuncios</th><th class="n">ACOS</th><th class="n">Máximo sin perder</th><th class="n">Te dejó</th><th>Estado</th></tr></thead>
+          <tbody id="a-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MERCADO PAGO -->
+  <div class="panel" id="p-mp" role="tabpanel" hidden>
+    <section class="tiles tiles-4">
+      <div class="tile"><p class="t-et">Disponible hoy</p><p class="t-num" id="m-disp">-</p><p class="t-pie">Lo podés transferir a tu banco</p></div>
+      <div class="tile"><p class="t-et">A liberar</p><p class="t-num" id="m-lib">-</p><p class="t-pie">En los próximos 14 días</p></div>
+      <div class="tile"><p class="t-et">Retenido por reclamos</p><p class="t-num" id="m-ret">-</p><p class="t-pie" id="m-ret-p">-</p></div>
+      <div class="tile"><p class="t-et">Retenciones de impuestos</p><p class="t-num" id="m-imp">-</p><p class="t-pie">Ingresos Brutos del mes: van a cuenta, no son gasto</p></div>
+    </section>
+    <div class="grilla">
+      <section class="caja">
+        <h2>Cuándo te llega la plata</h2>
+        <p class="nota">Lo que Mercado Pago libera cada día, de hoy a dos semanas.</p>
+        <div id="m-dias" class="columnas" role="list"></div>
+      </section>
+      <section class="caja caja-reclamo">
+        <h2>Plata para reclamar</h2>
+        <p class="nota">Cobros que no deberían estar. Te dejamos el número de venta para hacer el reclamo.</p>
+        <ul id="m-reclamos" class="reclamos"></ul>
+        <p class="reclamo-total" id="m-reclamo-total"></p>
+      </section>
+    </div>
+    <section class="caja">
+      <h2>Todo lo que pasó por tu cuenta este mes</h2>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Movimiento</th><th class="n">Cantidad</th><th class="n">Monto</th><th>Qué es</th></tr></thead>
+          <tbody id="m-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
   <section class="como">
     <h2>Cómo funciona con tu cuenta</h2>
     <ol>
-      <li><b>Lo conectás una vez</b> con un permiso de solo lectura de Mercado Libre. No se toca ninguna publicación ni ningún precio.</li>
-      <li><b>Los números salen de tus ventas reales</b>, con lo que Mercado Libre te cobró en cada una: comisión, cargo fijo, envío, cuotas, publicidad y devoluciones. Vos cargás el costo de cada producto una sola vez.</li>
-      <li><b>Cada lunes te llega un resumen</b> con lo que ganaste, lo que se fue y los productos que te dan pérdida o que conviene ajustar.</li>
+      <li><b>Lo conectás una vez</b> con un permiso de solo lectura de Mercado Libre y Mercado Pago. No se toca ninguna publicación, ningún precio ni tu plata.</li>
+      <li><b>Los números salen de tus ventas y movimientos reales</b>: comisión, cargo fijo, cuotas, envíos y Flex, publicidad, devoluciones, retenciones y lo que se libera cada día. Vos cargás el costo de cada producto una sola vez.</li>
+      <li><b>Cada lunes te llega un resumen</b> con lo que ganaste, lo que se fue, los productos y campañas que te dan pérdida y lo que conviene reclamar.</li>
     </ol>
-    <p class="pie">Esta demo usa productos y montos inventados para mostrar cómo se ve. Las comisiones y cargos cambian según la categoría, el tipo de publicación y tu provincia: con tu cuenta se usan los tuyos.</p>
+    <p class="pie">Esta demo usa productos y montos inventados para mostrar cómo se ve. Las comisiones, cargos, bonificaciones de Flex y plazos de Mercado Pago cambian según la categoría, la reputación, la zona y tu provincia: con tu cuenta se usan los tuyos.</p>
   </section>
 </div>
 <div id="tip" class="tip" role="tooltip" hidden></div>
-<script src="datos.js"></script>
-<script src="app.js"></script>
+<script src="datos.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="secciones.js?v=2"></script>
 </body>
 </html>

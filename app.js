@@ -137,4 +137,5 @@
   $('alertas').innerHTML = al.map(([cl, t]) => `<li class="al al-${cl}"><span class="est est-${cl}" aria-hidden="true">${estado(cl === 'pierde' ? -1 : cl === 'bajo' ? 0.01 : 1)[1]}</span><span>${t}</span></li>`).join('');
 
   tabla(); detalle(true);
+  window.RML = { empresa, rubro, prods, venta, plata, pct, ventas, unid, sum, gana, cargos, estado, C, mostrarTip, ocultarTip: () => (tip.hidden = true) };
 })();
