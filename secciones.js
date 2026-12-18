@@ -204,7 +204,7 @@
   $('m-ret-p').textContent = `${nRecl} ventas con reclamo abierto: se libera cuando se resuelve`;
   $('m-imp').textContent = plata(iibb);
   const maxL = Math.max(...lib.map((d) => d.v));
-  $('m-dias').innerHTML = lib.map((d, i) => `<div class="col" role="listitem" tabindex="0" data-i="${i}"><span class="col-barra" style="height:${(d.v / maxL) * 100}%"></span><span class="col-et">${d.et}</span></div>`).join('');
+  $('m-dias').innerHTML = lib.map((d, i) => `<div class="col" role="listitem" tabindex="0" data-i="${i}"><span class="col-pista"><span class="col-barra" style="height:${(d.v / maxL) * 100}%"></span></span><span class="col-et">${d.et}</span></div>`).join('');
   $('m-dias').querySelectorAll('.col').forEach((el) => { const d = lib[el.dataset.i]; tipOn(el, `<b>${d.et}</b><br>Se liberan ${plata(d.v)}`); });
 
   const pick = () => prods[Math.floor(rnd() * prods.length)];

@@ -171,6 +171,7 @@ small { color: var(--text-secondary); }
 .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; border-radius: 4px; }
 .col:hover .col-barra, .col:focus .col-barra { background: var(--text-primary); }
 .col:focus { outline: none; }
+.col-pista { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .col-barra { width: 100%; max-width: 26px; background: var(--barra); border-radius: 4px 4px 0 0; }
 .col-et { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); height: 42px; }
 
